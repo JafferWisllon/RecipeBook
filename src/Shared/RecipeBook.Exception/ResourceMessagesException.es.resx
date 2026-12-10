@@ -150,4 +150,37 @@
   <data name="VALIDATION_PASSWORD_MIN_LENGTH" xml:space="preserve">
     <value>¡Ups! La contraseña debe tener al menos 6 caracteres.</value>
   </data>
+  <data name="VALIDATION_RECIPE_TITLE_REQUIRED" xml:space="preserve">
+    <value>¡Ups! El título de la receta es obligatorio.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_TITLE_MAX_LENGTH" xml:space="preserve">
+    <value>¡Ups! El título de la receta debe tener como máximo 250 caracteres.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_COOK_TIME_INVALID" xml:space="preserve">
+    <value>¡Ups! El tiempo de cocción no es válido.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_INGREDIENT_ITEM_REQUIRED" xml:space="preserve">
+    <value>¡Ups! El ingrediente es obligatorio.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_INGREDIENTS_REQUIRED" xml:space="preserve">
+    <value>¡Ups! Es necesario informar al menos un ingrediente.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_INGREDIENT_ITEM_MAX_LENGTH" xml:space="preserve">
+    <value>¡Ups! El ingrediente debe tener como máximo 250 caracteres.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_INSTRUCTION_ORDER_INVALID" xml:space="preserve">
+    <value>¡Ups! El orden de la instrucción no es válido.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_INSTRUCTION_DESCRIPTION_REQUIRED" xml:space="preserve">
+    <value>¡Ups! La descripción de la instrucción es obligatoria.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_INSTRUCTIONS_REQUIRED" xml:space="preserve">
+    <value>¡Ups! Es necesario informar al menos una instrucción.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_INSTRUCTION_DESCRIPTION_MAX_LENGTH" xml:space="preserve">
+    <value>¡Ups! La descripción de la instrucción debe tener como máximo 2000 caracteres.</value>
+  </data>
+  <data name="VALIDATION_RECIPE_DISH_TYPE_INVALID" xml:space="preserve">
+    <value>¡Ups! El tipo de plato no es válido.</value>
+  </data>
 </root>
