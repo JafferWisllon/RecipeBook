@@ -19,6 +19,10 @@ public class RecipeValidator : AbstractValidator<RequestRecipeJson>
             .IsInEnum()
             .WithMessage(ResourceMessagesException.VALIDATION_RECIPE_COOK_TIME_INVALID);
 
+        RuleFor(recipe => recipe.DishTypes)
+            .NotEmpty()
+            .WithMessage(ResourceMessagesException.VALIDATION_RECIPE_DISH_TYPES_REQUIRED);
+
         RuleForEach(recipe => recipe.DishTypes)
             .IsInEnum()
             .WithMessage(ResourceMessagesException.VALIDATION_RECIPE_DISH_TYPE_INVALID);
@@ -37,6 +41,10 @@ public class RecipeValidator : AbstractValidator<RequestRecipeJson>
         RuleFor(recipe => recipe.Instructions)
             .NotEmpty()
             .WithMessage(ResourceMessagesException.VALIDATION_RECIPE_INSTRUCTIONS_REQUIRED);
+
+        RuleFor(recipe => recipe.Instructions)
+            .Must(instructions => instructions is null || instructions.Select(i => i.Order).Distinct().Count() == instructions.Count)
+            .WithMessage(ResourceMessagesException.VALIDATION_RECIPE_INSTRUCTION_ORDER_DUPLICATED);
 
         RuleForEach(recipe => recipe.Instructions).ChildRules(instruction =>
         {

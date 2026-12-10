@@ -169,6 +169,15 @@ namespace RecipeBook.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Oops! At least one dish type is required..
+        /// </summary>
+        public static string VALIDATION_RECIPE_DISH_TYPES_REQUIRED {
+            get {
+                return ResourceManager.GetString("VALIDATION_RECIPE_DISH_TYPES_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Oops! Ingredient must be at most 250 characters..
         /// </summary>
         public static string VALIDATION_RECIPE_INGREDIENT_ITEM_MAX_LENGTH {
@@ -228,6 +237,15 @@ namespace RecipeBook.Exception {
         public static string VALIDATION_RECIPE_INSTRUCTION_ORDER_INVALID {
             get {
                 return ResourceManager.GetString("VALIDATION_RECIPE_INSTRUCTION_ORDER_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Oops! Instruction orders must be unique..
+        /// </summary>
+        public static string VALIDATION_RECIPE_INSTRUCTION_ORDER_DUPLICATED {
+            get {
+                return ResourceManager.GetString("VALIDATION_RECIPE_INSTRUCTION_ORDER_DUPLICATED", resourceCulture);
             }
         }
         
