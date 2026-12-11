@@ -29,6 +29,14 @@ public class ChangePasswordTests : BaseIntegrationTest
         var response = await Put(REQUEST_URI, request, accessToken: _user1.GetAccessToken());
 
         response.StatusCode.ShouldBe(HttpStatusCode.NoContent);
+
+        var restoreRequest = new RequestChangePasswordJson
+        {
+            CurrentPassword = request.NewPassword,
+            NewPassword = _user1.GetPassword()
+        };
+
+        await Put(REQUEST_URI, restoreRequest, accessToken: _user1.GetAccessToken());
     }
 
     [Theory]
