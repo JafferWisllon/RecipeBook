@@ -1,0 +1,25 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using RecipeBook.Application.UseCases.Recipe.Register;
+using RecipeBook.Communication.Requests;
+using RecipeBook.Communication.Responses;
+
+namespace RecipeBook.Api.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+[Authorize]
+public class RecipesController : ControllerBase
+{
+    [HttpPost]
+    [ProducesResponseType(typeof(ResponseRegisteredRecipeJson), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Register(
+        [FromServices] IRegisterRecipeUseCase useCase,
+        [FromBody] RequestRecipeJson request)
+    {
+        var result = await useCase.Execute(request);
+
+        return Created(string.Empty, result);
+    }
+}

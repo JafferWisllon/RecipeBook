@@ -11,4 +11,18 @@ internal class RecipeBookDbContext : DbContext
 
     public DbSet<User> Users { get; set; }
     public DbSet<Recipe> Recipes { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<RecipeDishType>()
+            .ToTable("RecipeDishTypes");
+
+        modelBuilder.Entity<RecipeIngredient>()
+            .ToTable("RecipeIngredients");
+
+        modelBuilder.Entity<RecipeInstruction>()
+            .ToTable("RecipeInstructions");
+    }
 }
