@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RecipeBook.Domain.Identity;
 using RecipeBook.Domain.Repositories;
+using RecipeBook.Domain.Repositories.Recipe;
 using RecipeBook.Domain.Repositories.User;
 using RecipeBook.Domain.Security.PasswordHashing;
 using RecipeBook.Domain.Security.Tokens;
@@ -57,6 +58,8 @@ public static class DependencyInjectionExtension
             service.AddScoped<IUserWriteOnlyRepository, UserRepository>();
             service.AddScoped<IUserReadOnlyRepository, UserRepository>();
             service.AddScoped<IUserUpdateOnlyRepository, UserRepository>();
+
+            service.AddScoped<IRecipeWriteOnlyRepository, RecipeRepository>();
         }
 
         private void AddTokensHandlers(IConfiguration configuration)

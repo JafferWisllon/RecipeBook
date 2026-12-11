@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
+using RecipeBook.Application.Mappings;
 using RecipeBook.Application.UseCases.Login.WithEmailAndPassword;
+using RecipeBook.Application.UseCases.Recipe.Register;
 using RecipeBook.Application.UseCases.User.ChangePassword;
 using RecipeBook.Application.UseCases.User.Profile;
 using RecipeBook.Application.UseCases.User.Register;
@@ -11,6 +13,8 @@ public static class DependencyInjectionExtension
 {
     public static void AddApplication(this IServiceCollection service)
     {
+        MapsterConfiguration.Configure();
+
         service.AddUseCases();
     }
 
@@ -21,5 +25,7 @@ public static class DependencyInjectionExtension
         service.AddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
         service.AddScoped<IChangePasswordUseCase, ChangePasswordUseCase>();
         service.AddScoped<IUpdateUserUseCase, UpdateUserUseCase>();
+
+        service.AddScoped<IRegisterRecipeUseCase, RegisterRecipeUseCase>();
     }
 }
