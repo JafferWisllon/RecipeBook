@@ -13,7 +13,7 @@ public partial class StringConverter : JsonConverter<string>
         if (value is null)
             return value;
 
-        return RemoveExtraBlankSpace().Replace(value, "");
+        return RemoveExtraBlankSpace().Replace(value, " ");
     }
 
     public override void Write(Utf8JsonWriter writer, string value, JsonSerializerOptions options)
