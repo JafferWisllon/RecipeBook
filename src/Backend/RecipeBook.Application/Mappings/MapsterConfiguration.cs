@@ -1,7 +1,9 @@
 ﻿using Mapster;
 using RecipeBook.Communication.Requests;
 using RecipeBook.Domain.Entities;
+using System.Runtime.CompilerServices;
 
+[assembly: InternalsVisibleTo("UseCasesTests")]
 namespace RecipeBook.Application.Mappings;
 
 internal static class MapsterConfiguration
