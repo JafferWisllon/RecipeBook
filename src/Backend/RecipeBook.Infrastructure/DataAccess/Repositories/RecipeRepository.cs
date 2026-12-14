@@ -21,6 +21,9 @@ internal sealed class RecipeRepository : IRecipeWriteOnlyRepository, IRecipeRead
         return await _context
             .Recipes
             .AsNoTracking()
+            .Include(recipe => recipe.Ingredients)
+            .Include(recipe => recipe.Instructions.OrderBy(instruction => instruction.Order))
+            .Include(recipe => recipe.DishTypes)
             .FirstOrDefaultAsync(recipe => recipe.Active && recipe.Id == recipeId && recipe.UserId == userId);
     }
 }
