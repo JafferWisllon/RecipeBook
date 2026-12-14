@@ -189,4 +189,7 @@
   <data name="VALIDATION_RECIPE_DISH_TYPES_REQUIRED" xml:space="preserve">
     <value>Oops! At least one dish type is required.</value>
   </data>
+  <data name="VALIDATION_RECIPE_NOT_FOUND" xml:space="preserve">
+    <value>Oops! We couldn't find this recipe.</value>
+  </data>
 </root>

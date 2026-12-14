@@ -189,4 +189,7 @@
   <data name="VALIDATION_RECIPE_DISH_TYPES_REQUIRED" xml:space="preserve">
     <value>Ops! É necessário informar pelo menos um tipo de prato.</value>
   </data>
+  <data name="VALIDATION_RECIPE_NOT_FOUND" xml:space="preserve">
+    <value>Ops! Não conseguimos encontrar esta receita.</value>
+  </data>
 </root>

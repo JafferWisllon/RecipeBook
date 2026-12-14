@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using RecipeBook.Application.Mappings;
 using RecipeBook.Application.UseCases.Login.WithEmailAndPassword;
+using RecipeBook.Application.UseCases.Recipe.GetById;
 using RecipeBook.Application.UseCases.Recipe.Register;
 using RecipeBook.Application.UseCases.User.ChangePassword;
 using RecipeBook.Application.UseCases.User.Profile;
@@ -27,5 +28,6 @@ public static class DependencyInjectionExtension
         service.AddScoped<IUpdateUserUseCase, UpdateUserUseCase>();
 
         service.AddScoped<IRegisterRecipeUseCase, RegisterRecipeUseCase>();
+        service.AddScoped<IGetRecipeByIdUseCase, GetRecipeByIdUseCase>();
     }
 }

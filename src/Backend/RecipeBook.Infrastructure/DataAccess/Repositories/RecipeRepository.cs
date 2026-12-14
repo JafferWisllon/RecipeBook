@@ -1,9 +1,10 @@
-﻿using RecipeBook.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using RecipeBook.Domain.Entities;
 using RecipeBook.Domain.Repositories.Recipe;
 
 namespace RecipeBook.Infrastructure.DataAccess.Repositories;
 
-internal sealed class RecipeRepository : IRecipeWriteOnlyRepository
+internal sealed class RecipeRepository : IRecipeWriteOnlyRepository, IRecipeReadOnlyRepository
 {
     private readonly RecipeBookDbContext _context;
 
@@ -13,5 +14,13 @@ internal sealed class RecipeRepository : IRecipeWriteOnlyRepository
     public async Task Add(Recipe recipe)
     {
         await _context.Recipes.AddAsync(recipe);
+    }
+
+    public async Task<Recipe?> GetById(Guid recipeId, Guid userId)
+    {
+        return await _context
+            .Recipes
+            .AsNoTracking()
+            .FirstOrDefaultAsync(recipe => recipe.Active && recipe.Id == recipeId && recipe.UserId == userId);
     }
 }
