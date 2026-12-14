@@ -53,12 +53,16 @@ public class RecipeBookApplicationFactory : WebApplicationFactory<Program>, IAsy
 
         user.Password = passwordHasher.HashPassword(password);
 
+        var recipe = RecipeBuilder.Build(user);
+
         await dbContext.Users.AddAsync(user);
+        await dbContext.Recipes.AddAsync(recipe);
+
         await dbContext.SaveChangesAsync();
 
         var user1AccessToken = accessTokenGenerator.Generate(user);
 
-        User1 = new UserIdentityManager(user, password, user1AccessToken);
+        User1 = new UserIdentityManager(user, password, user1AccessToken, recipe);
 
         TOKEN_USER_NOT_FOUND_IN_DATABASE = accessTokenGenerator.Generate(new RecipeBook.Domain.Entities.User());
     }

@@ -23,5 +23,7 @@ internal class RecipeBookDbContext : DbContext
             .Property(dishType => dishType.Type).HasConversion<string>();
 
         modelBuilder.Entity<Recipe>().Property(recipe => recipe.CookTime).HasConversion<string>();
+
+        modelBuilder.Entity<Recipe>().HasOne<User>().WithMany().HasForeignKey(recipe => recipe.UserId);
     }
 }
