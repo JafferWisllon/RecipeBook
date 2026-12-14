@@ -60,6 +60,7 @@ public static class DependencyInjectionExtension
             service.AddScoped<IUserUpdateOnlyRepository, UserRepository>();
 
             service.AddScoped<IRecipeWriteOnlyRepository, RecipeRepository>();
+            service.AddScoped<IRecipeReadOnlyRepository, RecipeRepository>();
         }
 
         private void AddTokensHandlers(IConfiguration configuration)

@@ -223,11 +223,11 @@ namespace RecipeBook.Exception {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Oops! At least one instruction is required..
+        ///   Looks up a localized string similar to Oops! Instruction orders must be unique..
         /// </summary>
-        public static string VALIDATION_RECIPE_INSTRUCTIONS_REQUIRED {
+        public static string VALIDATION_RECIPE_INSTRUCTION_ORDER_DUPLICATED {
             get {
-                return ResourceManager.GetString("VALIDATION_RECIPE_INSTRUCTIONS_REQUIRED", resourceCulture);
+                return ResourceManager.GetString("VALIDATION_RECIPE_INSTRUCTION_ORDER_DUPLICATED", resourceCulture);
             }
         }
         
@@ -241,11 +241,20 @@ namespace RecipeBook.Exception {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Oops! Instruction orders must be unique..
+        ///   Looks up a localized string similar to Oops! At least one instruction is required..
         /// </summary>
-        public static string VALIDATION_RECIPE_INSTRUCTION_ORDER_DUPLICATED {
+        public static string VALIDATION_RECIPE_INSTRUCTIONS_REQUIRED {
             get {
-                return ResourceManager.GetString("VALIDATION_RECIPE_INSTRUCTION_ORDER_DUPLICATED", resourceCulture);
+                return ResourceManager.GetString("VALIDATION_RECIPE_INSTRUCTIONS_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Oops! We couldn&apos;t find this recipe..
+        /// </summary>
+        public static string VALIDATION_RECIPE_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("VALIDATION_RECIPE_NOT_FOUND", resourceCulture);
             }
         }
         

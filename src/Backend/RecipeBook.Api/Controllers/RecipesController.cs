@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RecipeBook.Application.UseCases.Recipe.GetById;
 using RecipeBook.Application.UseCases.Recipe.Register;
 using RecipeBook.Communication.Requests;
 using RecipeBook.Communication.Responses;
@@ -26,8 +27,9 @@ public class RecipesController : ControllerBase
     [HttpGet("{recipeId}")]
     [ProducesResponseType(typeof(ResponseRecipeJson), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetById([FromRoute] Guid recipeId)
+    public async Task<IActionResult> GetById([FromRoute] Guid recipeId, [FromServices] IGetRecipeByIdUseCase useCase)
     {
-        return Ok();
+        var recipe = await useCase.Execute(recipeId);
+        return Ok(recipe);
     }
 }
