@@ -22,4 +22,12 @@ public class RecipesController : ControllerBase
 
         return Created(string.Empty, result);
     }
+
+    [HttpGet("{recipeId}")]
+    [ProducesResponseType(typeof(ResponseRecipeJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById([FromRoute] Guid recipeId)
+    {
+        return Ok();
+    }
 }
