@@ -50,7 +50,7 @@ public class RegisterRecipeUseCaseTests
     private RegisterRecipeUseCase CreateUseCase()
     {
         var unitOfWork = IUnityOfWorkBuilder.Build();
-        var recipeWriteOnlyRepository = IRecipeWriteOnlyRepositoryBuilder.Build();
+        var recipeWriteOnlyRepository = new IRecipeWriteOnlyRepositoryBuilder().Build();
         var (user, _) = UserBuilder.Build();
         var loggedUser = ILoggedUserBuilder.Build(user);
 

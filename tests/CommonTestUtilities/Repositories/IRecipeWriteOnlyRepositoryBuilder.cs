@@ -5,10 +5,18 @@ namespace CommonTestUtilities.Repositories;
 
 public class IRecipeWriteOnlyRepositoryBuilder
 {
-    public static IRecipeWriteOnlyRepository Build()
-    {
-        var mock = new Mock<IRecipeWriteOnlyRepository>();
+    private readonly Mock<IRecipeWriteOnlyRepository> _mock;
 
-        return mock.Object;
+    public IRecipeWriteOnlyRepositoryBuilder()
+    {
+        _mock = new Mock<IRecipeWriteOnlyRepository>();
     }
+
+    public IRecipeWriteOnlyRepositoryBuilder DeleteById(Guid recipeId, Guid userId)
+    {
+        _mock.Setup(repository => repository.DeleteById(recipeId, userId)).ReturnsAsync(true);
+        return this;
+    }
+
+    public IRecipeWriteOnlyRepository Build() => _mock.Object;
 }
