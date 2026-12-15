@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RecipeBook.Application.UseCases.Recipe.DeleteById;
 using RecipeBook.Application.UseCases.Recipe.GetById;
 using RecipeBook.Application.UseCases.Recipe.Register;
 using RecipeBook.Communication.Requests;
@@ -31,5 +32,14 @@ public class RecipesController : ControllerBase
     {
         var recipe = await useCase.Execute(recipeId);
         return Ok(recipe);
+    }
+
+    [HttpDelete("{recipeId}")]
+    [ProducesResponseType(typeof(ResponseRecipeJson), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Delete([FromRoute] Guid recipeId, [FromServices] IDeleteRecipeByIdUseCase useCase)
+    {
+        await useCase.Execute(recipeId);
+        return NoContent();
     }
 }
