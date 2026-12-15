@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RecipeBook.Application.UseCases.Recipe.DeleteById;
 using RecipeBook.Application.UseCases.Recipe.GetById;
 using RecipeBook.Application.UseCases.Recipe.Register;
+using RecipeBook.Application.UseCases.Recipe.UpdateRecipeById;
 using RecipeBook.Communication.Requests;
 using RecipeBook.Communication.Responses;
 
@@ -40,6 +41,17 @@ public class RecipesController : ControllerBase
     public async Task<IActionResult> Delete([FromRoute] Guid recipeId, [FromServices] IDeleteRecipeByIdUseCase useCase)
     {
         await useCase.Execute(recipeId);
+        return NoContent();
+    }
+
+    [HttpPut("{recipeId}")]
+    [ProducesResponseType(typeof(ResponseRecipeJson), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update([FromRoute] Guid recipeId,
+        [FromBody] RequestRecipeJson request,
+        [FromServices] IUpdateRecipeByIdUseCase useCase)
+    {
+        await useCase.Execute(recipeId, request);
         return NoContent();
     }
 }
