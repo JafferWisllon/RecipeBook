@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using RecipeBook.Application.UseCases.Recipe.DeleteById;
 using RecipeBook.Application.UseCases.Recipe.GetById;
+using RecipeBook.Application.UseCases.Recipe.Recent;
 using RecipeBook.Application.UseCases.Recipe.Register;
 using RecipeBook.Application.UseCases.Recipe.UpdateRecipeById;
 using RecipeBook.Communication.Requests;
@@ -53,5 +54,13 @@ public class RecipesController : ControllerBase
     {
         await useCase.Execute(recipeId, request);
         return NoContent();
+    }
+
+    [HttpGet("recent")]
+    [ProducesResponseType(typeof(ResponseRecipesJson), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetRecent([FromServices] IGetRecentRecipeUseCase useCase)
+    {
+        var recipes = await useCase.Execute();
+        return Ok(recipes);
     }
 }
