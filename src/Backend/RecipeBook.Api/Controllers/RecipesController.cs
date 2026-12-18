@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RecipeBook.Application.UseCases.Recipe.DeleteById;
+using RecipeBook.Application.UseCases.Recipe.Filter;
 using RecipeBook.Application.UseCases.Recipe.GetById;
 using RecipeBook.Application.UseCases.Recipe.Recent;
 using RecipeBook.Application.UseCases.Recipe.Register;
@@ -61,6 +62,16 @@ public class RecipesController : ControllerBase
     public async Task<IActionResult> GetRecent([FromServices] IGetRecentRecipeUseCase useCase)
     {
         var recipes = await useCase.Execute();
+        return Ok(recipes);
+    }
+
+    [HttpPost("filter")]
+    [ProducesResponseType(typeof(ResponseRecipesJson), StatusCodes.Status200OK)]
+    public async Task<IActionResult> Filter(
+        [FromServices] IFilterRecipesUseCase useCase,
+        [FromBody] RequestFilterRecipesJson? request)
+    {
+        var recipes = await useCase.Execute(request);
         return Ok(recipes);
     }
 }
