@@ -1,4 +1,5 @@
 ﻿using Moq;
+using RecipeBook.Domain.Dtos;
 using RecipeBook.Domain.Entities;
 using RecipeBook.Domain.Repositories.Recipe;
 
@@ -21,7 +22,11 @@ public class IRecipeReadOnlyRepositoryBuilder
 
     public IRecipeReadOnlyRepositoryBuilder GetRecentRecipes(User user, IList<Recipe> recipes)
     {
-        _mock.Setup(repository => repository.GetRecentRecipes(user.Id)).ReturnsAsync(recipes);
+        var recipesDto = recipes.Select(recipe => new RecipeSummaryDto(recipe.Id, recipe.Title)).ToList();
+
+        _mock.Setup(repository => repository.GetRecentRecipes(user.Id))
+            .ReturnsAsync(recipesDto);
+
         return this;
     }
 

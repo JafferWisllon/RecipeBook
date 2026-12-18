@@ -1,6 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
+using RecipeBook.Domain.Dtos;
 using RecipeBook.Domain.Entities;
+using RecipeBook.Domain.Extensions;
 using RecipeBook.Domain.Repositories.Recipe;
 
 namespace RecipeBook.Infrastructure.DataAccess.Repositories;
@@ -27,7 +29,26 @@ internal sealed class RecipeRepository : IRecipeWriteOnlyRepository, IRecipeRead
         return rows > 0;
     }
 
-    public async Task<IList<Recipe>> GetRecentRecipes(Guid userId)
+    public async Task<IList<RecipeSummaryDto>> FilterRecipes(Guid userId, RecipeFilterDto filter)
+    {
+        var query = _context
+            .Recipes
+            .AsNoTracking()
+            .Where(recipe => recipe.Active && recipe.UserId == userId);
+
+        if(filter.CookTime is not null)
+            query = query.Where(recipe => recipe.CookTime == filter.CookTime);
+
+        if (filter.SearchTerm.IsNotEmpty())
+            query = query.Where(recipe => recipe.Title.Contains(filter.SearchTerm) || recipe.Ingredients.Any(i => i.Item.Contains(filter.SearchTerm)));
+
+        if(filter.DishTypes.Any())
+            query = query.Where(recipe => recipe.DishTypes.Any(dt => filter.DishTypes.Contains(dt.Type)));
+       
+        return await query.Select(recipe => new RecipeSummaryDto(recipe.Id, recipe.Title)).ToListAsync();
+    }
+
+    public async Task<IList<RecipeSummaryDto>> GetRecentRecipes(Guid userId)
     {
         return await _context
                 .Recipes
@@ -35,6 +56,7 @@ internal sealed class RecipeRepository : IRecipeWriteOnlyRepository, IRecipeRead
                 .Where(recipe => recipe.Active && recipe.UserId == userId)
                 .OrderByDescending(recipe => recipe.Id)
                 .Take(6)
+                .Select(recipe => new RecipeSummaryDto(recipe.Id, recipe.Title))
                 .ToListAsync();
     }
 
