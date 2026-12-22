@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RecipeBook.Application.UseCases.Login.WithEmailAndPassword;
+using RecipeBook.Application.UseCases.PasswordRecovery.RequestCode;
 using RecipeBook.Communication.Requests;
 using RecipeBook.Communication.Responses;
 
@@ -19,5 +20,15 @@ public class AuthenticationController : ControllerBase
         var response = await useCase.Execute(request);
 
         return Ok(response);
+    }
+
+    [HttpPost("password-recovery")]
+    [ProducesResponseType(StatusCodes.Status202Accepted)]
+    public async Task<IActionResult> PasswordRecovery(
+        [FromServices] IRequestPasswordRecoveryCodeUseCase useCase,
+        [FromBody] RequestPasswordRecoveryJson request)
+    {
+        await useCase.Execute(request);
+        return Accepted();
     }
 }

@@ -6,6 +6,7 @@ using RecipeBook.Domain.Identity;
 using RecipeBook.Domain.Repositories;
 using RecipeBook.Domain.Repositories.Recipe;
 using RecipeBook.Domain.Repositories.User;
+using RecipeBook.Domain.Repositories.VerificationCode;
 using RecipeBook.Domain.Security.PasswordHashing;
 using RecipeBook.Domain.Security.Tokens;
 using RecipeBook.Infrastructure.DataAccess;
@@ -62,6 +63,8 @@ public static class DependencyInjectionExtension
             service.AddScoped<IRecipeWriteOnlyRepository, RecipeRepository>();
             service.AddScoped<IRecipeReadOnlyRepository, RecipeRepository>();
             service.AddScoped<IRecipeUpdateOnlyRepository, RecipeRepository>();
+
+            service.AddScoped<IVerificationCodeWriteOnlyRepository, VerificationCodeRepository>();
         }
 
         private void AddTokensHandlers(IConfiguration configuration)
