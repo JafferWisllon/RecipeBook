@@ -13,7 +13,7 @@ namespace WebApiTests.Login.LoginWithEmailAndPassword;
 
 public class LoginWithEmailAndPasswordTests : BaseIntegrationTest
 {
-    private const string REQUEST_URI = "/api/authentication";
+    private const string REQUEST_URI = "/api/authentication/login";
     private readonly UserIdentityManager _user1;
 
     public LoginWithEmailAndPasswordTests(RecipeBookApplicationFactory factory) : base(factory) 

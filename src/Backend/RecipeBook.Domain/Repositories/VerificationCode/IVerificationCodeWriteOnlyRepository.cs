@@ -2,5 +2,6 @@
 
 public interface IVerificationCodeWriteOnlyRepository
 {
-    Task Add(RecipeBook.Domain.Entities.VerificationCode verificationCode);
+    Task Replace(RecipeBook.Domain.Entities.VerificationCode verificationCode);
+    Task Delete(RecipeBook.Domain.Entities.VerificationCode verificationCode);
 }

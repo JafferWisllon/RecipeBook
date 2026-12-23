@@ -26,7 +26,7 @@ public class RegisterRecipeUseCase : IRegisterRecipeUseCase
 
     public async Task<ResponseRegisteredRecipeJson> Execute(RequestRecipeJson request)
     {
-        Validate(request);
+        ValidateAndThrowOnFailure(request);
 
         var recipe = request.Adapt<Domain.Entities.Recipe>();
         recipe.UserId = _loggedUser.GetUserId();
@@ -41,7 +41,7 @@ public class RegisterRecipeUseCase : IRegisterRecipeUseCase
         };
     }
 
-    private static void Validate(RequestRecipeJson request)
+    private static void ValidateAndThrowOnFailure(RequestRecipeJson request)
     {
         var result = new RecipeValidator().Validate(request);
 

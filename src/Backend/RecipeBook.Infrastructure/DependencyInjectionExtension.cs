@@ -65,6 +65,7 @@ public static class DependencyInjectionExtension
             service.AddScoped<IRecipeUpdateOnlyRepository, RecipeRepository>();
 
             service.AddScoped<IVerificationCodeWriteOnlyRepository, VerificationCodeRepository>();
+            service.AddScoped<IVerificationCodeReadOnlyRepository, VerificationCodeRepository>();
         }
 
         private void AddTokensHandlers(IConfiguration configuration)

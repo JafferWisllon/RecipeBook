@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using RecipeBook.Application.Mappings;
 using RecipeBook.Application.UseCases.Login.WithEmailAndPassword;
 using RecipeBook.Application.UseCases.PasswordRecovery.RequestCode;
+using RecipeBook.Application.UseCases.PasswordRecovery.ResetPassword;
 using RecipeBook.Application.UseCases.Recipe.DeleteById;
 using RecipeBook.Application.UseCases.Recipe.Filter;
 using RecipeBook.Application.UseCases.Recipe.GetById;
@@ -40,5 +41,6 @@ public static class DependencyInjectionExtension
         service.AddScoped<IFilterRecipesUseCase, FilterRecipesUseCase>();
 
         service.AddScoped<IRequestPasswordRecoveryCodeUseCase, RequestPasswordRecoveryCodeUseCase>();
+        service.AddScoped<IResetPasswordUseCase, ResetPasswordUseCase>();
     }
 }
