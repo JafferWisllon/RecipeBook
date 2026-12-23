@@ -39,6 +39,8 @@ public class ResetPasswordUseCase : IResetPasswordUseCase
             throw new ErrorOnValidationException([ResourceMessagesException.VERIFICATION_CODE_INVALID]);
 
         var verificationCode = await _verificationCodeReadOnlyRepository.Get(user.Id, request.Code, VerificationCodeType.PasswordRecovery);
+        if(verificationCode is null)
+            throw new ErrorOnValidationException([ResourceMessagesException.VERIFICATION_CODE_INVALID]);
 
         ValidateAndThrowOnFailures(request, verificationCode);
 
